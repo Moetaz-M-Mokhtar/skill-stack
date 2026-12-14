@@ -1,0 +1,15 @@
+{
+  "name": "skill-stack-local",
+  "owner": {
+    "name": "Moetaz-M-Mokhtar",
+    "url": "https://github.com/Moetaz-M-Mokhtar"
+  },
+  "plugins": [
+    {
+      "name": "skill-stack",
+      "source": "./",
+      "description": "Reviewed and pinned skill set"
+    }
+  ],
+  "description": "skill-stack: a reviewed, pinned set of coding-agent skills with local hooks"
+}
