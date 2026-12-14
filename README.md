@@ -9,6 +9,18 @@ Two local hooks run automatically, and neither uses the network:
 
 See [INSTALL.md](INSTALL.md) for Claude Code (plugin, with hooks) and for Codex, Gemini CLI, Antigravity, GitHub Copilot CLI, OpenCode and Cursor (`install.sh` copies the skills). Requirements: `python3`, and `node` only for the brainstorming visual page.
 
+## Optional: block destructive git commands (Claude Code)
+
+The `git-guardrails-claude-code` skill sets up a hook that blocks `git push`, `git reset --hard`, `git clean -f`, `git branch -D` and their variants. For a second layer that holds even if the hook is turned off, add these deny rules to `~/.claude/settings.json` (or a project's `.claude/settings.json`):
+
+```json
+"permissions": {
+  "deny": ["Bash(git push:*)", "Bash(git reset --hard:*)", "Bash(git clean -f:*)", "Bash(git branch -D:*)"]
+}
+```
+
+These rules match only the plain command forms; the hook also catches forms like `git -C dir push`. With them in place, Claude can't push for you, so run `git push` yourself.
+
 ## What is inside
 
 | Area | Skills | Source (commit) |
