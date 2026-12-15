@@ -1,6 +1,6 @@
 {
   "name": "skill-stack",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "A reviewed, pinned set of coding-agent skills: Superpowers workflow, Karpathy guidelines, selected Matt Pocock and Trail of Bits skills, Humanizer, and UI UX Pro Max with Impeccable-derived taste rules. No network calls; local SessionStart and Stop hooks.",
   "license": "See licenses/",
   "author": {

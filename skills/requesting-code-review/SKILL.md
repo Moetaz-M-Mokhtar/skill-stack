@@ -46,11 +46,23 @@ Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md
 - Note Minor issues for later
 - Push back if reviewer is wrong (with reasoning)
 
+## No Reviewer Available: Self-Review
+
+Use this when you have no subagent tool, or your instructions let you start subagents only when your human partner asks and they haven't. Loading this skill is not their request.
+
+1. **Reread the request** in your human partner's own words, not your summary of it.
+2. **Read the whole diff**, new files included: `git status --short`, then `git diff` and each untracked file.
+3. **Work through [code-reviewer.md](code-reviewer.md)** as the reviewer: "What to Check" and "Declined to judge".
+4. **Run at least three inputs your tests don't cover**, chosen to break the change: a boundary, an unusual order of events, and another caller of the code you changed. Reading is not running.
+5. **Fix what you find**, with a failing test first, then run the whole suite again.
+6. **Report it as what it was:** `requesting-code-review ran (self-review, no separate reviewer)`. In the reply, say which inputs you tried and what the review found.
+
 ## Common Rationalizations
 
 | Excuse | Reality |
 |--------|---------|
-| "I'll just review the diff myself instead of dispatching a reviewer" | You're the coordinator — reviewing the diff inline burns the context window you need to keep driving the work. Dispatch a reviewer subagent: the diff and the evaluation live in its context, and only the findings come back to you. |
+| "I can't dispatch a reviewer, so I'll write `not run`" | The self-review above needs no subagent. Do it, then report it as a self-review. |
+| "I'll just review the diff myself" (when you can dispatch) | You're the coordinator — reviewing the diff inline burns the context window you need to keep driving the work. Dispatch a reviewer subagent: the diff and the evaluation live in its context, and only the findings come back to you. |
 | "The reviewer needs my whole session history to understand the change" | Hand it precisely crafted context, never your session's history. That keeps the reviewer on the work product, not your thought process. |
 
 ## Red Flags
